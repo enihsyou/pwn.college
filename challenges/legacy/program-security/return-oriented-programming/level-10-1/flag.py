@@ -54,6 +54,7 @@ def find_offset():
 
 
 def ctf():
+    # pivotal-pointer
     bin = find_challenge()
     elf = pwn.ELF(bin, checksec=False)
 
