@@ -201,7 +201,7 @@ def one_round_worker(static):
 
 
 def ctf():
-    # guarded-gadgets
+    # rop-roulette
     root_bin = find_challenge()
     user_bin = make_non_setuid_binary(root_bin)
 
