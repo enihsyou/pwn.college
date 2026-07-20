@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import re
 
+__VERSION__ = "0.0.1"
+
 CANONICAL_REGISTERS = ("a", "b", "c", "d", "s", "i", "f", "none")
 CANONICAL_INSTRUCTIONS = ("IMM", "ADD", "STK", "STM", "LDM", "CMP", "JMP", "SYS")
 CANONICAL_FLAGS = ("L", "G", "E", "N", "Z")
