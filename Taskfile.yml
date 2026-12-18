@@ -61,6 +61,11 @@ tasks:
     cmds:
       - uv run python -m scripts.task_commit
 
+  canary:
+    desc: Add the canary header to any challenge solution files missing it
+    cmds:
+      - uv run python -m scripts.add_canary {{.CLI_ARGS}}
+
   test:
     desc: Run the task helper tests
     cmds:

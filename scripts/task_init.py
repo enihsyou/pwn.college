@@ -5,6 +5,7 @@ from pathlib import Path
 
 from rich.console import Console
 
+from scripts import add_canary
 from scripts import pwn_college_api as api
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
@@ -27,12 +28,14 @@ def parse_args() -> argparse.Namespace:
 
 
 def render_solution(metadata: api.ChallengeMetadata, extension: str) -> str:
-    """Render the required two-line provenance header as the whole file."""
+    """Render the required provenance and canary header as the whole file."""
     comment = "//" if extension == "c" else "#"
+    canary = "\n".join(add_canary.render_canary_lines(comment))
     return (
         f"{comment} {metadata.module_name} - {metadata.challenge_name}\n"
         f"{comment} https://pwn.college/{metadata.dojo_id}/{metadata.module_id}/"
-        f"{metadata.challenge_id}\n\n"
+        f"{metadata.challenge_id}\n"
+        f"{canary}\n\n"
     )
 
 
