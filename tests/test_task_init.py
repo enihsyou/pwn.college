@@ -6,8 +6,8 @@ from pathlib import Path
 from typing import ClassVar
 from unittest.mock import patch
 
+from scripts import add_canary, task_init
 from scripts import pwn_college_api as api
-from scripts import task_init
 
 
 def modules_payload(*challenge_ids: str) -> dict:
@@ -119,7 +119,9 @@ class TaskInitTests(unittest.TestCase):
             self.assertEqual(
                 content,
                 "# Race Conditions - level11.1\n"
-                "# https://pwn.college/system-security/race-conditions/level-11-1\n\n",
+                "# https://pwn.college/system-security/race-conditions/level-11-1\n"
+                f"# {add_canary.CANARY_NOTE}\n"
+                f"# {add_canary.CANARY_LINE}\n\n",
             )
             self.assertNotIn("def ctf()", content)
 
@@ -146,7 +148,9 @@ class TaskInitTests(unittest.TestCase):
             self.assertEqual(
                 content,
                 "// Microarchitecture Exploitation - Spooky Spectre 2\n"
-                "// https://pwn.college/system-security/speculative-execution/level9\n\n",
+                "// https://pwn.college/system-security/speculative-execution/level9\n"
+                f"// {add_canary.CANARY_NOTE}\n"
+                f"// {add_canary.CANARY_LINE}\n\n",
             )
             self.assertNotIn("def ctf()", content)
 
